@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cálculo de Prestaciones - Colombia</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; padding: 20px; background-color: #f4f4f9; }
+        .card { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); max-width: 400px; }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        .resultado { margin-top: 20px; padding: 10px; border-top: 1px solid #eee; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>--- CÁLCULO DE PRESTACIONES SOCIALES ---</h2>
+    <p>REPÚBLICA DE COLOMBIA</p>
+    
+    <label for="salario">Salario Bruto ($):</label>
+    <input type="number" id="salario" placeholder="Ej: 2000000">
+    
+    <button onclick="calcular()">Calcular Salario Neto</button>
+
+    <div id="resultado" class="resultado" style="display:none;">
+        <p><strong>Salario Bruto:</strong> $<span id="res_bruto"></span></p>
+        <p><strong>Descuento Prestaciones:</strong> $<span id="res_prestaciones"></span></p>
+        <p><strong>Salario Neto del Emperador:</strong> $<span id="res_neto"></span></p>
+    </div>
+</div>
+
+<script>
+    function calcular() {
+        const salarioBruto = parseFloat(document.getElementById('salario').value);
+        
+        if (isNaN(salarioBruto)) {
+            alert("Por favor, ingrese un número válido.");
+            return;
+        }
+
+        // Tu lógica de Python traducida
+        const IBC = salarioBruto * 0.4;
+        const salud = IBC * 0.125;
+        const pension = IBC * 0.16;
+        const prestaciones = salud + pension;
+        const salarioNeto = salarioBruto - prestaciones;
+
+        // Mostrar resultados
+        document.getElementById('res_bruto').innerText = salarioBruto.toLocaleString();
+        document.getElementById('res_prestaciones').innerText = prestaciones.toLocaleString();
+        document.getElementById('res_neto').innerText = salarioNeto.toLocaleString();
+        document.getElementById('resultado').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
